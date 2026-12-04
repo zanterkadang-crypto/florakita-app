@@ -23,7 +23,7 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: 4. Susun Proyek Capacitor Android
+      - name: 4. Susun Proyek Capacitor Android (3 File Modular)
         run: |
           mkdir -p www
           cp index.html www/index.html
@@ -33,7 +33,7 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: 5. Pasang Ikon Depan Aplikasi Kustom
+      - name: 5. Pasang Ikon Depan Aplikasi Kustom (icon.png)
         run: |
           if [ -f "icon.png" ]; then
             for dir in android/app/src/main/res/mipmap-*; do
@@ -54,4 +54,3 @@ jobs:
         with:
           name: FloraKita-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
-          
