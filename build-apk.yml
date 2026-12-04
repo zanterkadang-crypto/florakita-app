@@ -1,0 +1,56 @@
+name: Rakit APK FloraKita
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 1. Ambil Kode Proyek
+        uses: actions/checkout@v4
+
+      - name: 2. Siapkan Mesin Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 3. Siapkan Java 17 untuk Android
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: 4. Susun Proyek Capacitor Android (3 File Modular)
+        run: |
+          mkdir -p www
+          cp index.html www/index.html
+          cp style.css www/style.css
+          cp app.js www/app.js
+          npm install
+          npx cap add android
+          npx cap sync android
+
+      - name: 5. Pasang Ikon Depan Aplikasi Kustom (icon.png)
+        run: |
+          if [ -f "icon.png" ]; then
+            for dir in android/app/src/main/res/mipmap-*; do
+              cp icon.png "$dir/ic_launcher.png"
+              cp icon.png "$dir/ic_launcher_round.png"
+              cp icon.png "$dir/ic_launcher_foreground.png"
+            done
+          fi
+
+      - name: 6. Kompilasi Menjadi File APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: 7. Siapkan Link Unduhan APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: FloraKita-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
