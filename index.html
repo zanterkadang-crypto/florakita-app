@@ -1,0 +1,10 @@
+/* Optimasi Performa Native 60 FPS untuk Capacitor */
+html, body {
+  overscroll-behavior-y: none; /* Menghilangkan efek pantulan browser */
+  touch-action: manipulation;  /* Menghilangkan jeda 300ms saat tombol diketuk */
+}
+
+.app-squircle, .glass-card, .falling-petal, .tap-bloom {
+  transform: translateZ(0);      /* Memaksa animasi diproses oleh GPU HP */
+  will-change: transform, opacity;
+}
